@@ -24,6 +24,30 @@
           "value": "关于可容许最大值的主判据是用半群的极小生成元来表述的。这一标准引理提供了该生成元刻画：gcd 为 1 保证所构造跳跃集的本原性，上界则给出了寻找最小可容许最大值的显式搜索范围。\n\n由强归纳法，半群的每个正元素都是不可分解元之和，故不可分解元生成该半群。任何正生成集必含每个不可分解元，因为不可分解元不能写成其他正元素之和。有限性与上界来自导子：大于导子加重数减一的元素可写成重数加上半群中更小的元素。不可分解元生成一个余有限集，故 gcd 为 1。"
         }
       },
+      "review": {
+        "boundary_cases": "$T=\\mathbb N$ is included: then $c=0$, $m=1$ and $H=\\{1\\}$, and the bound reads $1\\le\\max\\{1,0\\}$. Because $m\\ge1$, $c+m-1$ involves no truncated subtraction.",
+        "correspondence": {
+          "conclusion": "(i) $H$ generates $T$ as a monoid. (ii) Every set $G$ of positive integers generating $T$ contains $H$, so $H$ is the unique minimal positive generating set. (iii) $H$ is finite and nonempty. (iv) $\\gcd H=1$, encoded as: every common divisor $d$ of $H$ equals 1. (v) Every $h\\in H$ satisfies $h\\le\\max\\{m,c+m-1\\}$.",
+          "correspondence": "The Lean `indecomp T` is literally the source's definition (positive element of T not a sum of two positive elements of T), `IsNumSG` is 'additive submonoid of ℕ with finite complement', and the conductor/multiplicity are pinned by `IsLeast {n | ∀ x, n ≤ x → x ∈ T} c` and `IsLeast {x | x ∈ T ∧ 0 < x} m`, matching 'least nonnegative integer for which c+ℕ ⊆ T' and 'least positive member'. The six conjuncts give generation, containment in every positive generating set (hence unique minimal), finiteness, nonemptiness, gcd one (as 'every common divisor is 1'), and the bound `h ≤ max m (c + m - 1)`; the subtraction is never truncated since m ≥ 1, and T = ℕ (c=0, m=1, H={1}) is covered correctly.",
+          "definitions": "A numerical semigroup is an additive submonoid $T\\subseteq\\mathbb N$ with finite complement, including $T=\\mathbb N$. The conductor $c$ is the least $n\\ge0$ such that every $x\\ge n$ lies in $T$. The multiplicity $m$ is the least positive member of $T$. A positive $h\\in T$ is indecomposable if it is not $a+b$ with $a,b\\in T$ both positive. $H$ is the set of indecomposables.",
+          "hypotheses": "$T$ is an additive submonoid of $\\mathbb N$ with finite complement. $c$ is the least $n$ with $[n,\\infty)\\subseteq T$, and $m$ is the least positive element of $T$.",
+          "reviewer": "site-review-m4TR1hxnXudhSPmXR_fBs-pANyicEGK3uuSkt29NQew",
+          "scope": "Original curated target direct-a4d37e02e76c898116372ab4 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "A numerical semigroup is an additive submonoid $T\\subseteq\\mathbb N$ with finite complement (including $T=\\mathbb N$). Let $c$ be its conductor, the least $n\\ge 0$ with $[n,\\infty)\\subseteq T$, and $m$ its multiplicity, the least positive element of $T$. A positive $h\\in T$ is indecomposable if it is not $a+b$ with $a,b\\in T$ both positive; let $H$ be the set of indecomposables. Then: (i) $H$ generates $T$ as a monoid; (ii) every set $G$ of positive integers generating $T$ contains $H$, so $H$ is the unique minimal positive generating set; (iii) $H$ is finite and nonempty; (iv) $\\gcd H=1$ (every common divisor of $H$ equals 1); (v) every $h\\in H$ satisfies $h\\le\\max\\{m,\\,c+m-1\\}$."
+        },
+        "dependencies": "Elementary: strong induction and the conductor. The conventions follow Rosales–García-Sánchez, Numerical Semigroups.",
+        "domains": "$T$ is a submonoid of $(\\mathbb N,+)$. $c,m,d,h\\in\\mathbb N$. $G\\subseteq\\mathbb N$.",
+        "evidence": {
+          "audit_sha256": "2c79b51679cf5402d5abf719973d8ef92cf2dd44d84e5ccd78240c23fdeb78f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5273bc2e32b449f39e0fc978128079a0803da87ecd01c33ed89ebb0eb41e3517"
+        },
+        "nonvacuity": "Every numerical semigroup satisfies the hypotheses, e.g. $T=\\langle3,5\\rangle$ with $c=8$ and $m=3$ (the source's example), where $H=\\{3,5\\}\\le10$.",
+        "preparer": "site-publication-d10da00d0f7775b9b2219d2ee75ad49c7eca4491",
+        "reviewer": "site-review-m4TR1hxnXudhSPmXR_fBs-pANyicEGK3uuSkt29NQew",
+        "source_sha256": "5460919c31a77ee3e3e896d38e4294713030e36d5fa9866ec9ba6032b39656cf",
+        "target_digest": "9673b9e77f48dba9d5e75db0991d308127a120f0844a557bdca1356ac44123d5"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d10da00d0f7775b9b2219d2ee75ad49c7eca4491",
         "sha256": "5460919c31a77ee3e3e896d38e4294713030e36d5fa9866ec9ba6032b39656cf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9673b9e77f48dba9d5e75db0991d308127a120f0844a557bdca1356ac44123d5"
     }
   }
