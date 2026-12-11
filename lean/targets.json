@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053615-DE45-IndecomposablesFormTheUniqueMinimalGeneratingSetWithAConductorA",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "A numerical semigroup is an additive submonoid $T\\subseteq\\mathbb N$ with finite complement (including $T=\\mathbb N$). Let $c$ be its conductor, the least $n\\ge 0$ with $[n,\\infty)\\subseteq T$, and $m$ its multiplicity, the least positive element of $T$. A positive $h\\in T$ is indecomposable if it is not $a+b$ with $a,b\\in T$ both positive; let $H$ be the set of indecomposables. Then: (i) $H$ generates $T$ as a monoid; (ii) every set $G$ of positive integers generating $T$ contains $H$, so $H$ is the unique minimal positive generating set; (iii) $H$ is finite and nonempty; (iv) $\\gcd H=1$ (every common divisor of $H$ equals 1); (v) every $h\\in H$ satisfies $h\\le\\max\\{m,\\,c+m-1\\}$.",
+          "title": "Indecomposables form the unique minimal generating set, with a conductor-and-multiplicity bound",
+          "value": "The main criterion for admissible maxima is phrased in terms of the minimal generators of the semigroup. This standard lemma supplies that generator description: gcd one gives primitivity of the constructed jump sets, and the bound gives an explicit search range for the least admissible maximum.\n\nEvery positive element of the semigroup is a sum of indecomposables by strong induction, so the indecomposables generate. Any positive generating set must contain each indecomposable, since an indecomposable cannot be a sum of other positive elements. Finiteness and the bound come from the conductor: elements beyond the conductor plus the multiplicity minus one can be written as the multiplicity plus a smaller element of the semigroup. Gcd one follows because the indecomposables generate a cofinite set."
+        },
+        "zh": {
+          "statement": "数值半群是 $\\mathbb N$ 的、补集有限的加法子幺半群 $T\\subseteq\\mathbb N$（包括 $T=\\mathbb N$）。设 $c$ 为其导子（conductor），即使得 $[n,\\infty)\\subseteq T$ 的最小 $n\\ge 0$；$m$ 为其重数（multiplicity），即 $T$ 中最小的正元素。若正元素 $h\\in T$ 不能写成 $T$ 中两个正元素之和 $a+b$，则称 $h$ 不可分解；记 $H$ 为不可分解元之集。则：(i) $H$ 作为幺半群生成 $T$；(ii) 任何生成 $T$ 的正整数集 $G$ 都包含 $H$，故 $H$ 是唯一的极小正生成集；(iii) $H$ 有限且非空；(iv) $\\gcd H=1$（$H$ 的每个公因子都等于 1）；(v) 每个 $h\\in H$ 满足 $h\\le\\max\\{m,\\,c+m-1\\}$。",
+          "title": "不可分解元构成唯一的极小生成集，并有由导子与重数给出的上界",
+          "value": "关于可容许最大值的主判据是用半群的极小生成元来表述的。这一标准引理提供了该生成元刻画：gcd 为 1 保证所构造跳跃集的本原性，上界则给出了寻找最小可容许最大值的显式搜索范围。\n\n由强归纳法，半群的每个正元素都是不可分解元之和，故不可分解元生成该半群。任何正生成集必含每个不可分解元，因为不可分解元不能写成其他正元素之和。有限性与上界来自导子：大于导子加重数减一的元素可写成重数加上半群中更小的元素。不可分解元生成一个余有限集，故 gcd 为 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 66–70, 59–60",
+        "path": "README.md",
+        "prior_credit": "Proved in the note by Haobo Ma and Wenlin Zhang. It is a standard fact about numerical semigroups, with conventions taken from Rosales and García-Sánchez, Numerical Semigroups.",
+        "revision": "d10da00d0f7775b9b2219d2ee75ad49c7eca4491",
+        "sha256": "5460919c31a77ee3e3e896d38e4294713030e36d5fa9866ec9ba6032b39656cf"
+      },
+      "state": "preparing",
+      "target_digest": "9673b9e77f48dba9d5e75db0991d308127a120f0844a557bdca1356ac44123d5"
+    }
+  }
 }
